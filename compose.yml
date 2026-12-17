@@ -1,0 +1,10 @@
+services:
+  tickets:
+    build: .
+    ports:
+      - "127.0.0.1:8080:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
